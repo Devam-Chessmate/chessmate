@@ -20,7 +20,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const schemas = getStructuredDataSchemas()
+  const schemas = getStructuredDataSchemas("home")
 
   return (
     <html lang="en">

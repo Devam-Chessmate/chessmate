@@ -16,7 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/online-coaching`, lastModified, priority: 0.95, changeFrequency: "weekly" },
     { url: `${baseUrl}/chess-classes-for-adults`, lastModified, priority: 0.95, changeFrequency: "weekly" },
     { url: `${baseUrl}/platform`, lastModified, priority: 0.95, changeFrequency: "weekly" },
-    { url: `${baseUrl}/training-platform`, lastModified, priority: 0.9, changeFrequency: "weekly" },
     { url: `${baseUrl}/curriculum`, lastModified, priority: 0.9, changeFrequency: "monthly" },
     { url: `${baseUrl}/coaches`, lastModified, priority: 0.9, changeFrequency: "monthly" },
     { url: `${baseUrl}/bookdemo`, lastModified, priority: 0.9, changeFrequency: "weekly" },

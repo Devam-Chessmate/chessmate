@@ -1086,7 +1086,7 @@ export function getStructuredDataSchemas(pageKey?: SeoPageKey) {
  */
 const ROBOTS = {
   allowAiCrawlers: true,
-  disallow: ["/admin", "/api/", "/pay", "/quick-pay"],
+  disallow: ["/admin", "/admin/*", "/api/", "/pay", "/quick-pay", "/thank-you"],
   // Aggressive scrapers with no search/AI-answer value - keep blocked.
   blockedBots: ["PetalBot", "Bytespider"],
   aiCrawlers: [
