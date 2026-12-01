@@ -3,14 +3,31 @@ import { AUTH_COOKIE_NAME, isValidAdminToken } from "@/lib/auth";
 
 export async function middleware(request: NextRequest) {
   // 1. Enforce non-www canonical host (301 Permanent Redirect)
-  const host = request.headers.get("host") || "";
+  const host =
+    request.headers.get("x-forwarded-host") ||
+    request.headers.get("host") ||
+    "";
   if (host.startsWith("www.")) {
     const newUrl = request.nextUrl.clone();
-    newUrl.host = host.replace("www.", "");
+    newUrl.hostname = host.replace(/^www\./, "").split(":")[0];
+    newUrl.port = "";
+    const proto = request.headers.get("x-forwarded-proto");
+    if (proto === "https" || proto === "http") {
+      newUrl.protocol = `${proto}:`;
+    }
     return NextResponse.redirect(newUrl, 301);
   }
 
   const { pathname } = request.nextUrl;
+  const isAdminRoute = pathname.startsWith("/admin");
+  const isMutatingProtectedApi =
+    (pathname.startsWith("/api/blogs") || pathname.startsWith("/api/upload")) &&
+    request.method !== "GET";
+
+  if (!isAdminRoute && !isMutatingProtectedApi) {
+    return NextResponse.next();
+  }
+
   const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
   const isAuthenticated = await isValidAdminToken(token);
 
@@ -23,7 +40,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // 3. Protect all other /admin routes
-  if (pathname.startsWith("/admin")) {
+  if (isAdminRoute) {
     if (!isAuthenticated) {
       const loginUrl = new URL("/admin/login", request.url);
       return NextResponse.redirect(loginUrl);
@@ -32,16 +49,11 @@ export async function middleware(request: NextRequest) {
   }
 
   // 4. Protect mutating API routes
-  const isApiRoute =
-    pathname.startsWith("/api/blogs") || pathname.startsWith("/api/upload");
-
-  if (isApiRoute && request.method !== "GET") {
-    if (!isAuthenticated) {
-      return NextResponse.json(
-        { error: "Unauthorized: Admin session required." },
-        { status: 401 }
-      );
-    }
+  if (isMutatingProtectedApi && !isAuthenticated) {
+    return NextResponse.json(
+      { error: "Unauthorized: Admin session required." },
+      { status: 401 }
+    );
   }
 
   return NextResponse.next();

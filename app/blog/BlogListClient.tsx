@@ -12,6 +12,7 @@ import {
   Zap
 } from "lucide-react";
 import BlogBanner from "@/components/ui/blogBanner";
+import BlogFloatingDemoCta from "@/components/blog/BlogFloatingDemoCta";
 
 const CATEGORIES = [
   "All",
@@ -232,6 +233,9 @@ export default function BlogListClient({ initialPosts }: { initialPosts: any[] }
           </div>
         )}
       </div>
+
+      {/* Persistent Floating Book Demo CTA on Blog Hub */}
+      <BlogFloatingDemoCta />
     </div>
   );
 }

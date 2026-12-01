@@ -6,8 +6,11 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Clock, User, Zap, Share2, Bookmark, CheckCircle2 } from "lucide-react";
 
 import RichContentRenderer from "@/components/blog/RichContentRenderer";
+import BlogFloatingDemoCta from "@/components/blog/BlogFloatingDemoCta";
+import { useDemoModal } from "@/context/DemoContext";
 
 export default function PostDetailClient({ post }: { post: any }) {
+  const { openDemoModal } = useDemoModal();
   // Safe extraction of the content object
   const content = post?.content || {};
 
@@ -322,14 +325,26 @@ export default function PostDetailClient({ post }: { post: any }) {
             </h3>
           </div>
 
-          <Link
-            href="/blog"
-            className="w-full md:w-auto bg-black text-[#EAB308] px-10 py-5 border-2 border-black font-[1000] uppercase text-xs tracking-[0.2em] shadow-[6px_6px_0px_0px_rgba(234,179,8,1)] hover:bg-[#EAB308] hover:text-black hover:shadow-none transition-all text-center"
-          >
-            Explore More Insights
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+            <button
+              type="button"
+              onClick={openDemoModal}
+              className="w-full sm:w-auto bg-[#EAB308] text-black px-8 py-5 border-2 border-black font-[1000] uppercase text-xs tracking-[0.2em] shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:bg-black hover:text-[#EAB308] hover:shadow-none transition-all text-center cursor-pointer"
+            >
+              Book a Free Demo
+            </button>
+            <Link
+              href="/blog"
+              className="w-full sm:w-auto bg-black text-[#EAB308] px-8 py-5 border-2 border-black font-[1000] uppercase text-xs tracking-[0.2em] shadow-[6px_6px_0px_0px_rgba(234,179,8,1)] hover:bg-[#EAB308] hover:text-black hover:shadow-none transition-all text-center"
+            >
+              Explore More Insights
+            </Link>
+          </div>
         </div>
       </main>
+
+      {/* Persistent Floating Book Demo CTA across all blog posts */}
+      <BlogFloatingDemoCta />
     </div>
   );
 }
