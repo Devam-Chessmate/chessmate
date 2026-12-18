@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSeoMetadata } from "@/config/seo";
+import { buildBreadcrumbSchema, getSeoMetadata } from "@/config/seo";
 import prisma from "@/lib/prisma";
 import { BLOG_POSTS } from "./blog-data";
 import BlogListClient from "./BlogListClient";
@@ -38,5 +38,14 @@ async function getPublishedPosts() {
 
 export default async function BlogPage() {
   const posts = await getPublishedPosts();
-  return <BlogListClient initialPosts={posts} />;
+  const breadcrumbJsonLd = buildBreadcrumbSchema("blog");
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <BlogListClient initialPosts={posts} />
+    </>
+  );
 }

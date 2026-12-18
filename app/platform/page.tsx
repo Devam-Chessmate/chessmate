@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { getSeoMetadata } from "@/config/seo";
+import { buildBreadcrumbSchema, getSeoMetadata } from "@/config/seo";
 import PlatformClientPage from "./platform-client";
 
 export const metadata: Metadata = getSeoMetadata("platform");
 
 export default function PlatformPage() {
+  const breadcrumbJsonLd = buildBreadcrumbSchema("platform");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -29,6 +30,10 @@ export default function PlatformPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

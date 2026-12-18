@@ -50,9 +50,9 @@ export default function HeroSection() {
 
             {/* Main Brand Headline */}
             <div className="space-y-3 md:space-y-4">
-              <h1 className="text-3xl sm:text-3xl lg:text-4xl xl:text-5xl leading-[0.9] font-[1000] text-black tracking-tighter uppercase">
-                Elevate Your {" "}
-                <span className="text-yellow-500">Game.</span>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] leading-[1.05] font-[1000] text-black tracking-tighter uppercase">
+                Online Chess Classes &amp; 1-on-1 Coaching for{" "}
+                <span className="text-yellow-500">Kids &amp; Adults</span>
               </h1>
               
               <p className="text-black font-black tracking-[0.2em] md:tracking-[0.4em] text-[10px] md:text-sm uppercase">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSeoMetadata } from "@/config/seo";
+import { buildBreadcrumbSchema, getSeoMetadata } from "@/config/seo";
 import AdultsClientPage from "@/app/adults/adults-client";
 
 export const metadata: Metadata = {
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ChessClassesForAdultsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbSchema("adultClasses");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
@@ -25,6 +26,10 @@ export default function ChessClassesForAdultsPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
